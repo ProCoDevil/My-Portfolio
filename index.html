@@ -1875,6 +1875,103 @@ function loopPetals() {
   applyTheme('minimal');
 })();
 
+/* =====================================================================
+   INTERACTIVE RIBBON-PULL OPENING (Mouse, Touch & Tap)
+====================================================================== */
+(function initRibbon() {
+  var overlay = document.getElementById('ribbon-overlay');
+  var track = document.getElementById('ribbon-track');
+  var btn = document.getElementById('ribbon-btn');
+  if (!overlay || !track) return;
+
+  var startY = null;
+  var currentY = 0;
+  var dragging = false;
+  var opened = false;
+  var THRESHOLD = 65;
+
+  function openInvitation() {
+    if (opened) return;
+    opened = true;
+    dragging = false;
+    track.classList.remove('dragging');
+    overlay.classList.add('opening');
+    document.body.classList.remove('locked');
+    if (typeof burstPetals === 'function') burstPetals();
+    setTimeout(function () {
+      overlay.classList.add('opened');
+    }, 850);
+  }
+
+  function onStart(clientY) {
+    if (opened) return;
+    dragging = true;
+    startY = clientY;
+    currentY = 0;
+    track.classList.add('dragging');
+  }
+
+  function onMove(clientY) {
+    if (!dragging || opened || startY === null) return;
+    currentY = clientY - startY;
+    var clamped = Math.max(-180, Math.min(180, currentY));
+    var scale = 1 - Math.min(Math.abs(clamped) / 900, 0.12);
+    track.style.transform = 'translateY(' + clamped + 'px) scale(' + scale + ')';
+    if (Math.abs(currentY) >= THRESHOLD) {
+      openInvitation();
+    }
+  }
+
+  function onEnd() {
+    if (!dragging || opened) return;
+    dragging = false;
+    startY = null;
+    track.classList.remove('dragging');
+    if (Math.abs(currentY) >= THRESHOLD) {
+      openInvitation();
+    } else {
+      track.style.transform = 'translateY(0)';
+    }
+  }
+
+  // Pointer Events (modern desktop & mobile)
+  overlay.addEventListener('pointerdown', function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    onStart(e.clientY);
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (dragging) onMove(e.clientY);
+  });
+  window.addEventListener('pointerup', onEnd);
+  window.addEventListener('pointercancel', onEnd);
+
+  // Touch Events fallback
+  overlay.addEventListener('touchstart', function (e) {
+    if (e.touches && e.touches.length) onStart(e.touches[0].clientY);
+  }, { passive: true });
+  overlay.addEventListener('touchmove', function (e) {
+    if (dragging && e.touches && e.touches.length) {
+      e.preventDefault();
+      onMove(e.touches[0].clientY);
+    }
+  }, { passive: false });
+  overlay.addEventListener('touchend', onEnd);
+  overlay.addEventListener('touchcancel', onEnd);
+
+  // Tap/click & keyboard fallback on the center seal
+  if (btn) {
+    btn.addEventListener('click', function (e) {
+      if (Math.abs(currentY) < 10) openInvitation();
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        openInvitation();
+      }
+    });
+  }
+})();
+
 window.onload = function () {
   loopPetals();
 };
