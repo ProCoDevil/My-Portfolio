@@ -1976,5 +1976,56 @@ window.onload = function () {
   loopPetals();
 };
 </script>
+<!-- COMMON DECOR: butterflies, rose petals, leaves, rangoli, animals -->
+<style>
+:root{--wa:#f4d5ce;--wb:#c9d5c4;--ln:#c47862;--body:#d9d3cc;--camel:#d8bd97;--cloth:#c47862;--trim:#e9c98a;--leaf:#8ba183;--p1:#eaa0ac;--p2:#c9566b;--fx:drop-shadow(0 3px 4px #0002)}
+[data-theme=cartoon]{--wa:#ff6f91;--wb:#ffc75f;--ln:#7a3b69;--body:#a9b8d6;--camel:#f0b866;--cloth:#e8487a;--trim:#ffd84d;--leaf:#4fae7b;--p1:#ff8fab;--p2:#e0345f;--fx:drop-shadow(0 8px 6px #0004)}
+[data-theme=royal]{--wa:#e3bd4f;--wb:#f7e6c4;--ln:#8c1d32;--body:#f3e2bf;--camel:#d9a94a;--cloth:#8c1d32;--trim:#d4af37;--leaf:#b8952f;--p1:#d9354f;--p2:#8e0f28;--fx:drop-shadow(3px 4px 0 #0005)}
+[data-theme=celestial]{--wa:#f6e3a8;--wb:#8fa8e8;--ln:#fff3c4;--body:#5a6b9c;--camel:#8a7a5c;--cloth:#23335f;--trim:#e6c67c;--leaf:#7f9c9a;--p1:#f3c1cf;--p2:#b9708f;--fx:drop-shadow(0 0 6px #ffe9a8)}
+#decor-layer{display:none}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:39;overflow:hidden;perspective:700px}
+.pk{position:absolute;top:-8vh;width:15px;height:17px;border-radius:80% 10% 75% 55%;background:radial-gradient(circle at 30% 25%,var(--p1),var(--p2));filter:var(--fx);animation:fall linear infinite}
+@keyframes fall{50%{transform:translate(45px,55vh) rotate3d(1,1,.3,200deg)}to{transform:translate(-15px,112vh) rotate3d(1,1,.3,420deg)}}
+.tf{position:absolute;width:42px;height:34px;filter:var(--fx);animation:fly linear infinite}
+.tf svg{width:100%;height:100%}
+.tf .w{transform-box:fill-box;transform-origin:right;animation:flap .3s ease-in-out infinite alternate}
+.tf .r{transform:scaleX(-1);transform-origin:left;transform-box:view-box;transform-origin:center}
+@keyframes flap{to{transform:scaleX(.35)}}
+@keyframes fly{0%{transform:translate(-12vw,30px) rotate(20deg)}50%{transform:translate(50vw,-60px) rotate(40deg)}100%{transform:translate(112vw,20px) rotate(15deg)}}
+.vine{position:absolute;top:-6px;width:54px;height:230px;transform-origin:top;animation:wave 4s ease-in-out infinite alternate;filter:var(--fx)}
+@keyframes wave{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.cr{position:absolute;width:110px;height:110px;color:var(--cloth);opacity:.55}
+.shahi{text-align:center;padding:2rem 8px 1rem;overflow:hidden}
+.shahi .rg{width:min(230px,60vw);color:var(--cloth);animation:spin 60s linear infinite}
+[data-theme=royal] .shahi .rg,[data-theme=celestial] .shahi .rg{color:var(--trim)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.zoo{display:flex;justify-content:center;align-items:flex-end;gap:4vw;border-bottom:3px dotted var(--trim)}
+.zoo svg{width:min(46%,230px);filter:var(--fx);animation:walk 2.4s ease-in-out infinite alternate}
+@keyframes walk{to{transform:translateY(-6px)}}
+</style>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="wing" viewBox="0 0 22 36"><path d="M22 17C19 3 5-1 2 7s6 13 20 12Z" style="fill:var(--wa);stroke:var(--ln)"/><path d="M22 19C13 20 4 25 7 32s13 2 15-10Z" style="fill:var(--wb);stroke:var(--ln)"/><circle cx="9" cy="10" r="2.5" fill="#fff" opacity=".8"/><circle cx="12" cy="27" r="1.6" style="fill:var(--ln)"/></symbol>
+<symbol id="rang" viewBox="-60 -60 120 120"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle r="10"/><circle r="30" stroke-dasharray="2 3"/><circle r="56" stroke-dasharray="1 4" stroke-width="2.5"/><g id="pt"><path d="M0-10C8-18 8-24 0-30-8-24-8-18 0-10ZM0-32C13-40 9-48 0-54-9-48-13-40 0-32Z" fill="currentColor" fill-opacity=".25"/><circle cx="14" cy="-37" r="2.5" fill="currentColor"/></g><use href="#pt" transform="rotate(45)"/><use href="#pt" transform="rotate(90)"/><use href="#pt" transform="rotate(135)"/><use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(225)"/><use href="#pt" transform="rotate(270)"/><use href="#pt" transform="rotate(315)"/></g></symbol>
+<symbol id="vine" viewBox="0 0 54 230"><path d="M27 0C10 60 44 120 27 205" fill="none" style="stroke:var(--leaf)" stroke-width="2"/><g id="lv" style="fill:var(--leaf)"><path d="M24 30Q2 24 4 44Q22 50 24 30ZM28 58Q52 52 50 74Q30 78 28 58Z"/></g><use href="#lv" y="62"/><use href="#lv" y="122"/><circle cx="27" cy="212" r="11" style="fill:var(--p2)"/><path d="M27 206q8 3 2 10q-9 2-7-6q5-7 12 1" fill="none" style="stroke:var(--p1)" stroke-width="2"/></symbol>
+<symbol id="haathi" viewBox="0 0 200 150"><g style="fill:var(--body);stroke:var(--ln);stroke-width:2"><path d="M45 100v42h20v-30h12v30h20v-35h25v35h20v-30h10v30h18v-60Z"/><ellipse cx="105" cy="78" rx="65" ry="42"/><path d="M50 45C22 42 14 66 18 88c3 20 2 34-10 36-8 1-8-9-2-9-2 17 26 24 28-6l4-20q30 6 36-22C76 52 66 46 50 45Z"/><path d="M55 56q32-4 27 24t-27 12Z"/></g><path d="M34 90q-4 18-20 16 14 10 26-10Z" fill="#fff8e8"/><circle cx="36" cy="66" r="3.5" fill="#222"/><path d="M84 40h62l8 54q-39 14-76 0Z" style="fill:var(--cloth);stroke:var(--trim);stroke-width:5"/><use href="#rang" x="97" y="49" width="38" height="38" color="#ffe7a0"/><path d="M92 40l8-20q16-18 32 0l8 20Z" style="fill:var(--trim)"/><path d="M28 50q16-10 32 0l-16 22Z" style="fill:var(--trim)"/><path d="M82 100h68" stroke="#ffe7a0" stroke-width="5" stroke-dasharray="0 9" stroke-linecap="round"/></symbol>
+<symbol id="oont" viewBox="0 0 200 150"><g style="stroke:var(--ln);stroke-width:2;fill:var(--camel)"><path d="M70 90l-6 54h9l12-48 8 48h9l-4-54M135 90l-4 54h9l10-46 8 46h9l-6-56"/><path d="M62 80C70 62 88 66 96 46q18-30 36 4c14 8 36 8 38 28q-6 24-42 22H84q-18 2-24-12L42 66q-8-18-6-32l-18-2q-10-10 4-14l14-6 4-9 6 10q16 6 10 24-2 18 6 26Z"/></g><circle cx="34" cy="21" r="2.8" fill="#222"/><path d="M91 58q23-16 46 0l6 40q-29 12-58 0Z" style="fill:var(--cloth);stroke:var(--trim);stroke-width:5"/><use href="#rang" x="97" y="60" width="34" height="34" color="#ffe7a0"/><path d="M88 102h54M43 58l22 20" stroke="#ffd45c" stroke-width="6" stroke-dasharray="0 10" stroke-linecap="round" fill="none"/></symbol>
+</svg>
+<div id="fx" aria-hidden="true">
+<svg class="vine" style="left:-8px"><use href="#vine"/></svg><svg class="vine" style="right:-8px;animation-delay:-2s"><use href="#vine"/></svg>
+<svg class="cr" style="left:-55px;bottom:-55px"><use href="#rang"/></svg><svg class="cr" style="right:-55px;bottom:-55px"><use href="#rang"/></svg>
+<svg class="cr" style="left:-55px;top:38%"><use href="#rang"/></svg><svg class="cr" style="right:-55px;top:38%"><use href="#rang"/></svg>
+</div>
+<script>
+(function(){
+var fx=document.getElementById('fx');
+function add(cls,css,html){var d=document.createElement('div');d.className=cls;d.style.cssText=css;d.innerHTML=html||'';fx.appendChild(d)}
+for(var i=0;i<22;i++)add('pk','left:'+(i*37%100)+'%;animation-duration:'+(7+i%6)+'s;animation-delay:-'+(i*1.3)+'s;scale:'+(.7+i%4*.2));
+var w='<use class="w" href="#wing" width="22" height="36"/>';
+for(var j=0;j<5;j++)add('tf','top:'+(14+j*17)+'vh;animation-duration:'+(15+j*3)+'s;animation-delay:-'+(j*4)+'s','<svg viewBox="0 0 44 36" overflow="visible"><g>'+w+'</g><g transform="translate(44) scale(-1 1)">'+w+'</g></svg>');
+var s=document.createElement('div');s.className='shahi';s.setAttribute('aria-hidden','true');
+s.innerHTML='<svg class="rg" viewBox="0 0 120 120"><use href="#rang"/></svg><div class="zoo"><svg viewBox="0 0 200 150"><use href="#haathi" transform="translate(200) scale(-1 1)" width="200" height="150"/></svg><svg viewBox="0 0 200 150" style="animation-delay:-1.2s"><use href="#oont" width="200" height="150"/></svg></div>';
+var f=document.querySelector('footer');f?f.parentNode.insertBefore(s,f):document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
